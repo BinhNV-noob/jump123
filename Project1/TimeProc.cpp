@@ -41,10 +41,8 @@ DWORD TimeProc::endTime() {
 	return(m_pTime);
 }
 // --- ÉXÉäÅ[Év
-int16_t TheWorld(int16_t arg_theWorldTime) {
+int16_t TimeProc::TheWorld(int16_t arg_theWorldTime) {
 	Sleep(arg_theWorldTime);
 
 	return(false);
 }
-
-

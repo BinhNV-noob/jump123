@@ -43,7 +43,7 @@ void Player::init() {
 		g_waitAnim[DIRECTION_LEFT - 1][i].holdTime = ANIME_INTERVAL_P_WAITING / ANIMATION_PATTERN_WAIT;
 		g_waitAnim[DIRECTION_LEFT - 1][i].cutRect.left = i * CHARA_SIZE_W;
 		g_waitAnim[DIRECTION_LEFT - 1][i].cutRect.top = (WAIT_LEFT - 1) * CHARA_SIZE_H;
-		g_waitAnim[DIRECTION_LEFT - 1][i].cutRect.left = CHARA_SIZE_W;
+		g_waitAnim[DIRECTION_LEFT - 1][i].cutRect.right = CHARA_SIZE_W;
 		g_waitAnim[DIRECTION_LEFT - 1][i].cutRect.bottom = CHARA_SIZE_H;
 		g_waitAnim[DIRECTION_LEFT - 1][i].animMode = ANIM_MODE_NEXT;
 
@@ -258,6 +258,16 @@ int16_t Player::action()
 		// プレイヤーダメージ状態
 	case ePlayerDmg:
 		m_speed.y += JUMP_GRAVITY;
+
+		// 横方向の速度を減衰（徐々に止まる）
+		if (m_speed.x > 0) {
+			m_speed.x -= 0.2;
+			if (m_speed.x < 0) m_speed.x = 0;
+		}
+		else if (m_speed.x < 0) {
+			m_speed.x += 0.2;
+			if (m_speed.x > 0) m_speed.x = 0;
+		}
 		break;
 
 		// プレイヤー爆発後
@@ -295,6 +305,17 @@ int16_t Player::action()
 	// 移動量計算
 	m_positionG.x += m_speed.x;
 	m_positionG.y += m_speed.y;
+
+
+	// ---- clamp X 
+	const double halfW = (double)(CHARA_SIZE_W / 2);
+
+	if (m_positionG.x < halfW) {
+		m_positionG.x = halfW;
+	}
+	if (m_positionG.x > (double)WINDOW_W - halfW) {
+		m_positionG.x = (double)WINDOW_W - halfW;
+	}
 
 	// 着地チェック
 	if ((m_actionNo == ePlayerJumpDown || m_actionNo == ePlayerDmg) &&

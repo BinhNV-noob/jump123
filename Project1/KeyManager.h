@@ -45,6 +45,7 @@ public:
 		R2 = (1 << 11),
 		Start = (1 << 12),
 		Select = (1 << 13),
+		R = (1 << 14),
 	};
 	bool IsTrigger(KeyCode code);	// ‰Ÿ‚µ‚½
 	bool IsPress(KeyCode code);		// ‰Ÿ‚µ‚Á‚Ï‚È‚µ

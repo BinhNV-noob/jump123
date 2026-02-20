@@ -150,6 +150,7 @@
     <ClCompile Include="Common.cpp" />
     <ClCompile Include="ConsoleWin.cpp" />
     <ClCompile Include="DrawLoop.cpp" />
+    <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="KeyManager.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Player.cpp" />
@@ -167,6 +168,7 @@
     <ClInclude Include="Common.h" />
     <ClInclude Include="ConsoleWindow.h" />
     <ClInclude Include="DrawLoop.h" />
+    <ClInclude Include="Enemy.h" />
     <ClInclude Include="KeyManager.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="Player.h" />

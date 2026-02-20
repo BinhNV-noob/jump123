@@ -1,50 +1,34 @@
-
-/* _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
-
-	FILE	: Sprite.cpp
-	NAME	: kz-matsu
-
-+ ------ Explanation of file --------------------------------------------------------------------------
-
-	SpriteƒNƒ‰ƒX‚ÌÀ‘••”
-
+ï»¿/* _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+	FILE  : Sprite.cpp
+	NAME  : kz-matsu
 + _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/ */
 
 #include <windows.h>
 #include <stdio.h>
 #include <math.h>
-
 #include "Common.h"
 
-// --- ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-Sprite::Sprite()
-{
-	// ‚Æ‚è‚ ‚¦‚¸‰Šú‰»
+// --- ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+Sprite::Sprite() {
 	clearSprite();
 }
 
-// --- ƒfƒXƒgƒ‰ƒNƒ^
-Sprite::~Sprite()
-{
+// --- ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+Sprite::~Sprite() {
 }
 
-// --- ƒXƒvƒ‰ƒCƒg‚ÌƒZƒbƒg
-int16_t Sprite::setSprite(int16_t arg_bmpNo, int16_t arg_x, int16_t arg_y, int32_t arg_u, int32_t arg_v, int16_t arg_w, int16_t arg_h)
-{
-	// --- ‘S‚Ä‚Ìî•ñ‚ğƒZƒbƒg
+// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã®ã‚»ãƒƒãƒˆ
+int16_t Sprite::setSprite(int16_t arg_bmpNo, int16_t arg_x, int16_t arg_y, int32_t arg_u, int32_t arg_v, int16_t arg_w, int16_t arg_h) {
 	setFlg(true);
 	selectBmp(arg_bmpNo);
 	setPos(arg_x, arg_y);
 	setUV(arg_u, arg_v);
 	setWH(arg_w, arg_h);
-
 	return(false);
 }
 
-// --- ƒXƒvƒ‰ƒCƒg‚ÌƒNƒŠƒA
-int16_t Sprite::clearSprite()
-{
-	// --- ‚Æ‚è‚ ‚¦‚¸‰Šú‰»
+// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã®ã‚¯ãƒªã‚¢
+int16_t Sprite::clearSprite() {
 	setFlg(false);
 	selectBmp(0);
 	setPos(0, 0);
@@ -53,288 +37,230 @@ int16_t Sprite::clearSprite()
 	setScaleFlg(false);
 	setAlphaFlg(false);
 	setRotateFlg(false);
-
 	return(false);
 }
 
-// --- g—pƒtƒ‰ƒO‚ÌƒZƒbƒg
-int16_t Sprite::setFlg(int16_t arg_flg)
-{
+// --- ä½¿ç”¨ãƒ•ãƒ©ã‚°ã®ã‚»ãƒƒãƒˆ
+int16_t Sprite::setFlg(int16_t arg_flg) {
 	m_useFlg = arg_flg;
-
 	return(false);
 }
 
-// --- •`‰æ‚µ‚½‚¢”wŒi‚Ì”Ô†‚ğƒZƒbƒg
-int16_t Sprite::selectBmp(int16_t arg_bmpNo)
-{
+// --- æç”»ã—ãŸã„èƒŒæ™¯ã®ç•ªå·ã‚’ã‚»ãƒƒãƒˆ
+int16_t Sprite::selectBmp(int16_t arg_bmpNo) {
 	m_bmpNo = arg_bmpNo;
-
 	return(false);
 }
 
-// --- •`‰æÀ•Wi¶ãj
-int16_t Sprite::setPos(int16_t arg_x, int16_t arg_y)
-{
+// --- æç”»åº§æ¨™ï¼ˆå·¦ä¸Šï¼‰
+int16_t Sprite::setPos(int16_t arg_x, int16_t arg_y) {
 	m_x = arg_x;
 	m_y = arg_y;
-
 	return(false);
 }
 
-// --- Ø‚èo‚µÀ•W
-int16_t Sprite::setUV(int16_t arg_u, int16_t arg_v)
-{
+// --- åˆ‡ã‚Šå‡ºã—åº§æ¨™
+int16_t Sprite::setUV(int16_t arg_u, int16_t arg_v) {
 	m_u = arg_u;
 	m_v = arg_v;
-
 	return(false);
 }
 
-// --- Ø‚èo‚µ•‚Ì‚‚³
-int16_t Sprite::setWH(int16_t arg_w, int16_t arg_h)
-{
+// --- åˆ‡ã‚Šå‡ºã—å¹…ã®é«˜ã•
+int16_t Sprite::setWH(int16_t arg_w, int16_t arg_h) {
 	m_w = arg_w;
 	m_h = arg_h;
-
 	return(false);
 }
 
-// --- ƒXƒP[ƒ‹ƒtƒ‰ƒO‚ÌƒZƒbƒg
-int16_t Sprite::setScaleFlg(int16_t arg_scaleFlg)
-{
+// --- ã‚¹ã‚±ãƒ¼ãƒ«ãƒ•ãƒ©ã‚°ã®ã‚»ãƒƒãƒˆ
+int16_t Sprite::setScaleFlg(int16_t arg_scaleFlg) {
 	m_scaleFlg = arg_scaleFlg;
 	return(false);
 }
 
-// --- ƒXƒP[ƒ‹iŠg‘å—¦j
-int16_t Sprite::setScaleXY(float arg_scaleX, float arg_scaleY)
-{
+// --- ã‚¹ã‚±ãƒ¼ãƒ«ï¼ˆæ‹¡å¤§ç‡ï¼‰
+int16_t Sprite::setScaleXY(float arg_scaleX, float arg_scaleY) {
 	setScaleFlg(true);
 	m_scaleX = arg_scaleX;
 	m_scaleY = arg_scaleY;
 	return(false);
 }
 
-// --- ”¼“§–¾‚Ìƒtƒ‰ƒO‚ÌƒZƒbƒg
-int16_t Sprite::setAlphaFlg(int16_t arg_alphaFlg)
-{
+// --- åŠé€æ˜ã®ãƒ•ãƒ©ã‚°ã®ã‚»ãƒƒãƒˆ
+int16_t Sprite::setAlphaFlg(int16_t arg_alphaFlg) {
 	m_alphaFlg = arg_alphaFlg;
-
 	return(false);
 }
 
-// --- ”¼“§–¾‚Ì’l‚ğƒZƒbƒg
-int16_t Sprite::setAlpha(int8_t arg_alpha)
-{
+// --- åŠé€æ˜ã®å€¤ã‚’ã‚»ãƒƒãƒˆ
+int16_t Sprite::setAlpha(int8_t arg_alpha) {
 	setAlphaFlg(true);
 	m_alpha = arg_alpha;
-
 	return(false);
 }
 
-// --- ‰ñ“]‚Ìƒtƒ‰ƒO‚ğƒZƒbƒg
-int16_t Sprite::setRotateFlg(int16_t arg_rotateFlg)
-{
+// --- å›è»¢ã®ãƒ•ãƒ©ã‚°ã‚’ã‚»ãƒƒãƒˆ
+int16_t Sprite::setRotateFlg(int16_t arg_rotateFlg) {
 	m_rotateFlg = arg_rotateFlg;
-
 	return(false);
 }
 
-// --- ‰ñ“]Šp“x‚ğƒZƒbƒg
-int16_t Sprite::setRotate(float arg_degree)
-{
+// --- å›è»¢è§’åº¦ã‚’ã‚»ãƒƒãƒˆ
+int16_t Sprite::setRotate(float arg_degree) {
 	setRotateFlg(true);
 	m_degree = arg_degree;
-
 	return(false);
 }
 
-// --- BMP‚Ì•`‰æ
-int16_t Sprite::draw()
-{
+// --- BMPã®æç”»
+int16_t Sprite::draw() {
 	HDC hDC;
-	static HDC				s_tRBWorkHDC;
-	static HBITMAP			s_tRBWorkBmp;
-	static BLENDFUNCTION	s_blendFunc = { AC_SRC_OVER , 0 , 255 , 0 };
+	static BLENDFUNCTION s_blendFunc = { AC_SRC_OVER, 0, 255, 0 };
 	float radian, x, y;
 	POINT rotatePoint[3];
 	int16_t i;
 
-	// --- g—p‚³‚ê‚Ä‚¢‚½‚ç
-	if (m_useFlg == (int16_t)true)
-	{
-		if (m_rotateFlg == (int16_t)true)		// --- ‰ñ“]‹@”\ON
-		{
-			// --- Šp“x‚ğƒ‰ƒWƒAƒ“‚É•ÏŠ·
-			radian = m_degree * 3.14f / 180.0f;
-
-			// --- ¶ã’¸“_‚ğ‰ñ“]•ÏŠ·
-			rotatePoint[0].x = -(m_w / 2);
-			rotatePoint[0].y = -(m_h / 2);
-			x = (float)rotatePoint[0].x;
-			y = (float)rotatePoint[0].y;
-			rotatePoint[0].x = (int16_t)(x * cos(radian) - y * sin(radian));
-			rotatePoint[0].y = (int16_t)(x * sin(radian) + y * cos(radian));
-
-			// --- ‰Eã’¸“_‚ğ‰ñ“]•ÏŠ·
-			rotatePoint[1].x = (m_w / 2);
-			rotatePoint[1].y = -(m_h / 2);
-			x = (float)rotatePoint[1].x;
-			y = (float)rotatePoint[1].y;
-			rotatePoint[1].x = (int16_t)(x * cos(radian) - y * sin(radian));
-			rotatePoint[1].y = (int16_t)(x * sin(radian) + y * cos(radian));
-
-			// --- ¶‰º’¸“_‚ğ‰ñ“]•ÏŠ·
-			rotatePoint[2].x = -(m_w / 2);
-			rotatePoint[2].y = (m_h / 2);
-			x = (float)rotatePoint[2].x;
-			y = (float)rotatePoint[2].y;
-			rotatePoint[2].x = (int16_t)(x * cos(radian) - y * sin(radian));
-			rotatePoint[2].y = (int16_t)(x * sin(radian) + y * cos(radian));
-
-			// --- •½sˆÚ“®‚Å’†SˆÊ’u‚ğ–ß‚·
-			for (i = 0; i < 3; i++)
-			{
-				rotatePoint[i].x += (m_w / 2);
-				rotatePoint[i].y += (m_h / 2);
-			}
-
-			// --- ƒrƒbƒgƒ}ƒbƒv‚ğ‘I‘ğ
-			SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
-
-			// --- ì‹Æ—pƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚Ì¶¬
-			hDC = GetDC(g_hWindow);
-			s_tRBWorkHDC = CreateCompatibleDC(hDC);
-			s_tRBWorkBmp = CreateCompatibleBitmap(hDC, m_w, m_h);
-			SelectObject(s_tRBWorkHDC, s_tRBWorkBmp);
-			ReleaseDC(g_hWindow, hDC);
-
-			// --- ì‹Æ—pƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚ğƒJƒ‰[ƒL[‚Å“h‚è‚Â‚Ô‚·
-			RECT fillBox;
-			fillBox.left = 0;
-			fillBox.top = 0;
-			fillBox.right = m_w;
-			fillBox.bottom = m_h;
-			HBRUSH hBrush;
-			hBrush = CreateSolidBrush(RGB(0, 255, 0));
-			FillRect(s_tRBWorkHDC, &fillBox, hBrush);
-			DeleteObject(hBrush);
-
-			// --- ì‹Æ—p‚É“]‘—
-			PlgBlt(s_tRBWorkHDC, rotatePoint, g_hWorkBuf, m_u, m_v, m_w, m_h, NULL, 0, 0);
-
-			// --- ƒoƒbƒNƒoƒbƒtƒ@‚É“]‘—
-			TransparentBlt
-			(
-				g_hBackBuf,
-				m_x, m_y,
-				m_w, m_h,
-				s_tRBWorkHDC,
-				m_u, m_v,
-				m_w, m_h,
-				RGB(0, 255, 0)
-			);
-
-
-			/*
-			if ( m_scaleFlg == ( int16_t )true )
-			{
-				// --- ƒoƒbƒNƒoƒbƒtƒ@‚É“]‘—
-				TransparentBlt
-				(
-					g_hBackBuf,
-					m_x, m_y,
-					( int16_t )( m_w * m_scaleX ), ( int16_t )( m_h * m_scaleY ),
-					s_tRBWorkHDC,
-					m_u, m_v,
-					m_w, m_h,
-					RGB( 0, 255, 0 )
-				) ;
-			}
-			else
-			{
-				// --- ƒoƒbƒNƒoƒbƒtƒ@‚É“]‘—
-				TransparentBlt
-				(
-					g_hBackBuf,
-					m_x, m_y,
-					m_w, m_h,
-					s_tRBWorkHDC,
-					m_u, m_v,
-					m_w, m_h,
-					RGB( 0, 255, 0 )
-				) ;
-			}
-*/
-// --- DC‚Æƒrƒbƒgƒ}ƒbƒv—Ìˆæ‚Ì‰ğ•ú
-			DeleteDC(s_tRBWorkHDC);
-			DeleteObject(s_tRBWorkBmp);
-		}
-		else if (m_alphaFlg == (int16_t)true)		// --- ”¼“§–¾‹@”\ON
-		{
-			SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
-
-			// --- ì‹Æ—pƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg‚Ì¶¬
-			hDC = GetDC(g_hWindow);
-			s_tRBWorkHDC = CreateCompatibleDC(hDC);
-			s_tRBWorkBmp = CreateCompatibleBitmap(hDC, m_w, m_h);
-			SelectObject(s_tRBWorkHDC, s_tRBWorkBmp);
-			DeleteObject(s_tRBWorkBmp);
-			ReleaseDC(g_hWindow, hDC);
-
-			// --- ƒXƒvƒ‰ƒCƒg‚Ì•`‰æêŠ‚ğƒoƒbƒNƒoƒbƒtƒ@‚©‚çØ‚èæ‚é
-			BitBlt(s_tRBWorkHDC, 0, 0, m_w, m_h, g_hBackBuf, m_x, m_y, SRCCOPY);
-
-			// --- Ø‚èæ‚Á‚½DC‚É•`‰æ‚µ‚½‚¢‰æ‘œ‚ğ’£‚è•t‚¯‚éiã‚É”í‚¹‚éƒrƒbƒgƒ}ƒbƒv‚ªŠ®¬‚·‚éj
-			TransparentBlt(s_tRBWorkHDC, 0, 0, m_w, m_h, g_hWorkBuf, m_u, m_v, m_w, m_h, RGB(0, 255, 0));
-
-			// --- ƒAƒ‹ƒtƒ@ƒuƒŒƒ“ƒhi”¼“§–¾ˆ—j
-			s_blendFunc.SourceConstantAlpha = m_alpha;
-			AlphaBlend(g_hBackBuf, m_x, m_y, m_w, m_h, s_tRBWorkHDC, 0, 0, m_w, m_h, s_blendFunc);
-
-			// --- DC‚Æƒrƒbƒgƒ}ƒbƒv—Ìˆæ‚Ì‰ğ•ú
-			DeleteDC(s_tRBWorkHDC);
-		}
-		else if (m_scaleFlg == (int16_t)true)		// --- Šg‘å‹@”\ON
-		{
-			SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
-			TransparentBlt(
-				g_hBackBuf,
-				m_x, m_y,
-				(int16_t)(m_w * m_scaleX), (int16_t)(m_h * m_scaleY),
-				g_hWorkBuf,
-				m_u, m_v,
-				m_w, m_h,
-				RGB(0, 255, 0)
-			);
-		}
-		else		// --- ’Êí•`‰æ
-		{
-			SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
-			TransparentBlt(
-				g_hBackBuf,
-				m_x, m_y,
-				m_w, m_h,
-				g_hWorkBuf,
-				m_u, m_v,
-				m_w, m_h,
-				RGB(0, 255, 0)
-			);
-			/*
-						hDC = GetDC(g_hWindow);
-						SetPixel(hDC, (int)g_ptrCharaArray[0]->getPositionX(), (int)g_ptrCharaArray[0]->getPositionY(), 0xFF);
-						SetPixel(hDC, m_x, m_y, 0xFF);
-			*/
-			/*			for (int16_t xCount = m_x; xCount < m_w; xCount++) {
-							for (int16_t yCount = m_y; yCount < m_h; yCount++) {
-								SetPixel(g_hWorkBuf, xCount, yCount, 0xFF);
-							}
-						}
-			*/
-		}
+	// --- ä½¿ç”¨ã•ã‚Œã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
+	if (m_useFlg == (int16_t)false) {
+		return(false);
 	}
+
+	// ===================================================================
+	// å›è»¢æç”» (PlgBltä½¿ç”¨)
+	// ===================================================================
+	if (m_rotateFlg == (int16_t)true) {
+		// --- è§’åº¦ã‚’ãƒ©ã‚¸ã‚¢ãƒ³ã«å¤‰æ›
+		radian = m_degree * 3.14f / 180.0f;
+
+		// --- å·¦ä¸Šé ‚ç‚¹ã‚’å›è»¢å¤‰æ›
+		rotatePoint[0].x = -(m_w / 2);
+		rotatePoint[0].y = -(m_h / 2);
+		x = (float)rotatePoint[0].x;
+		y = (float)rotatePoint[0].y;
+		rotatePoint[0].x = (int16_t)(x * cos(radian) - y * sin(radian));
+		rotatePoint[0].y = (int16_t)(x * sin(radian) + y * cos(radian));
+
+		// --- å³ä¸Šé ‚ç‚¹ã‚’å›è»¢å¤‰æ›
+		rotatePoint[1].x = (m_w / 2);
+		rotatePoint[1].y = -(m_h / 2);
+		x = (float)rotatePoint[1].x;
+		y = (float)rotatePoint[1].y;
+		rotatePoint[1].x = (int16_t)(x * cos(radian) - y * sin(radian));
+		rotatePoint[1].y = (int16_t)(x * sin(radian) + y * cos(radian));
+
+		// --- å·¦ä¸‹é ‚ç‚¹ã‚’å›è»¢å¤‰æ›
+		rotatePoint[2].x = -(m_w / 2);
+		rotatePoint[2].y = (m_h / 2);
+		x = (float)rotatePoint[2].x;
+		y = (float)rotatePoint[2].y;
+		rotatePoint[2].x = (int16_t)(x * cos(radian) - y * sin(radian));
+		rotatePoint[2].y = (int16_t)(x * sin(radian) + y * cos(radian));
+
+		// --- å¹³è¡Œç§»å‹•ã§ä¸­å¿ƒä½ç½®ã‚’æˆ»ã™
+		for (i = 0; i < 3; i++) {
+			rotatePoint[i].x += (m_w / 2);
+			rotatePoint[i].y += (m_h / 2);
+		}
+
+		// --- ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ã‚’é¸æŠ
+		SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
+
+		// --- ä½œæ¥­ç”¨ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®ç”Ÿæˆ
+		hDC = GetDC(g_hWindow);
+		HDC workDC = CreateCompatibleDC(hDC);
+		HBITMAP workBmp = CreateCompatibleBitmap(hDC, m_w, m_h);
+		HBITMAP oldBmp = (HBITMAP)SelectObject(workDC, workBmp);
+		ReleaseDC(g_hWindow, hDC);
+
+		// --- ä½œæ¥­ç”¨ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’ã‚«ãƒ©ãƒ¼ã‚­ãƒ¼ã§å¡—ã‚Šã¤ã¶ã™
+		RECT fillBox;
+		fillBox.left = 0;
+		fillBox.top = 0;
+		fillBox.right = m_w;
+		fillBox.bottom = m_h;
+		HBRUSH hBrush = CreateSolidBrush(RGB(0, 255, 0));
+		FillRect(workDC, &fillBox, hBrush);
+		DeleteObject(hBrush);
+
+		// --- ä½œæ¥­ç”¨ã«è»¢é€
+		PlgBlt(workDC, rotatePoint, g_hWorkBuf, m_u, m_v, m_w, m_h, NULL, 0, 0);
+
+		// --- ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã«è»¢é€
+		TransparentBlt(
+			g_hBackBuf,
+			m_x, m_y,
+			m_w, m_h,
+			workDC,
+			0, 0,
+			m_w, m_h,
+			RGB(0, 255, 0)
+		);
+
+		// --- ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ— (IMPORTANT!)
+		SelectObject(workDC, oldBmp);
+		DeleteObject(workBmp);
+		DeleteDC(workDC);
+	}
+	// ===================================================================
+	// åŠé€æ˜æç”»
+	// ===================================================================
+	else if (m_alphaFlg == (int16_t)true) {
+		SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
+
+		// --- ä½œæ¥­ç”¨ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã®ç”Ÿæˆ
+		hDC = GetDC(g_hWindow);
+		HDC workDC = CreateCompatibleDC(hDC);
+		HBITMAP workBmp = CreateCompatibleBitmap(hDC, m_w, m_h);
+		HBITMAP oldBmp = (HBITMAP)SelectObject(workDC, workBmp);
+		ReleaseDC(g_hWindow, hDC);
+
+		// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã®æç”»å ´æ‰€ã‚’ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡ã‹ã‚‰åˆ‡ã‚Šå–ã‚‹
+		BitBlt(workDC, 0, 0, m_w, m_h, g_hBackBuf, m_x, m_y, SRCCOPY);
+
+		// --- åˆ‡ã‚Šå–ã£ãŸDCã«æç”»ã—ãŸã„ç”»åƒã‚’å¼µã‚Šä»˜ã‘ã‚‹
+		TransparentBlt(workDC, 0, 0, m_w, m_h, g_hWorkBuf, m_u, m_v, m_w, m_h, RGB(0, 255, 0));
+
+		// --- ã‚¢ãƒ«ãƒ•ã‚¡ãƒ–ãƒ¬ãƒ³ãƒ‰ï¼ˆåŠé€æ˜å‡¦ç†ï¼‰
+		s_blendFunc.SourceConstantAlpha = m_alpha;
+		AlphaBlend(g_hBackBuf, m_x, m_y, m_w, m_h, workDC, 0, 0, m_w, m_h, s_blendFunc);
+
+		// --- ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ—
+		SelectObject(workDC, oldBmp);
+		DeleteObject(workBmp);
+		DeleteDC(workDC);
+	}
+	// ===================================================================
+	// æ‹¡å¤§æç”»
+	// ===================================================================
+	else if (m_scaleFlg == (int16_t)true) {
+		SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
+		TransparentBlt(
+			g_hBackBuf,
+			m_x, m_y,
+			(int16_t)(m_w * m_scaleX),
+			(int16_t)(m_h * m_scaleY),
+			g_hWorkBuf,
+			m_u, m_v,
+			m_w, m_h,
+			RGB(0, 255, 0)
+		);
+	}
+	// ===================================================================
+	// é€šå¸¸æç”»
+	// ===================================================================
+	else {
+		SelectObject(g_hWorkBuf, g_bDataSprTable[m_bmpNo].getBmpData());
+		TransparentBlt(
+			g_hBackBuf,
+			m_x, m_y,
+			m_w, m_h,
+			g_hWorkBuf,
+			m_u, m_v,
+			m_w, m_h,
+			RGB(0, 255, 0)
+		);
+	}
+
 	return(false);
 }
-
-

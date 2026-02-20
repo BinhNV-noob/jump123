@@ -22,6 +22,7 @@ int16_t DrawLoop()
 	g_BG.draw();
 
 
+
 	// --- スプライト１２８枚の描画(キャラとか)
 	for (int16_t i = 0; i < OBJ_SPR_MAX; i++) {
 		g_sprite[i].draw();

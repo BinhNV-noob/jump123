@@ -45,6 +45,7 @@ void KeyManager::Update()
 	key_ |= GetBits(VK_DOWN, Down);
 	key_ |= GetBits(VK_LEFT, Left);
 	key_ |= GetBits(VK_RIGHT, Right);
+	key_ |= GetBits('R', R);   // RÉLÅ[ÇÃí«â¡
 }
 int16_t KeyManager::GetBits(int16_t nVirtKey, KeyCode code)
 {

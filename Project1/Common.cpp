@@ -1,86 +1,70 @@
-
-/* _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
-
-	FILE	: Common.cpp
-	NAME	: kz-matsu
-
-+ ------ Explanation of file --------------------------------------------------------------------------
-
-	‹¤’Ê‚Å‚Ìˆ—A‚Ü‚½‚Í”Ä—p«‚ª‚ ‚éŠÖ”‚â•Ï”‚ÌÀ‘ÌéŒ¾•”
-
+ï»¿/* _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
+	FILE  : Common.cpp
+	
 + _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/ */
 
 #include <windows.h>
-#include <stdio.h>	// --- ƒRƒ“ƒ\[ƒ‹—p
-
+#include <stdio.h>
 #include "Common.h"
 
-
 /* -----------------------------------------------------------------------------------------
-|
-|       ƒOƒ[ƒoƒ‹•Ï”•ƒIƒuƒWƒFƒNƒg‚ÌÀ‘ÌéŒ¾
-|
+|       ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°ï¼†ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å®Ÿä½“å®£è¨€
 + --------------------------------------------------------------------------------------- */
-// --- ƒRƒ“ƒ\[ƒ‹ƒEƒBƒ“ƒhƒE
 ConsoleWindow g_cWin;
-
-// --- ƒEƒBƒ“ƒhƒE‚È‚Ç‚Ìƒ^ƒCƒgƒ‹
 TCHAR g_szAppTitle[] = TEXT("1_5_GAME");
 TCHAR g_szWndClass[] = TEXT("MasterSample");
-
-// --- ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹
 HINSTANCE g_hInstance = NULL;
-
-// --- ƒEƒCƒ“ƒhƒEƒnƒ“ƒhƒ‹
 HWND g_hWindow = NULL;
-
-// --- ƒoƒbƒNƒoƒbƒtƒ@
 HDC g_hBackBuf = NULL;
-
-// --- ‹¤—L‚ÌƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
 HDC g_hWorkBuf = NULL;
-
-// --- ‹¤—L‚ÌƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
 HDC g_hWorkDmgBuf = NULL;
-
-// --- ƒL[ƒ}ƒl[ƒWƒƒ[
 KeyManager g_key;
-
-// --- ƒ^ƒCƒ€ƒvƒƒV[ƒWƒƒ
 TimeProc g_tProc;
-
-
-// --- ƒV[ƒ“”Ô†
 int16_t g_sceneNo = -1;
-
-// ƒuƒŒƒbƒgoŒ»ƒJƒEƒ“ƒ^
 int16_t g_bulletRespawncnt = 0;
-
-// --- ƒrƒbƒgƒ}ƒbƒvƒf[ƒ^
-BitmapData g_bDataSprTable[BMP_DATA_SPR_MAX];	// --- ƒXƒvƒ‰ƒCƒg—p
-BitmapData g_bDataBGTable;							// --- ”wŒi—p
-
-// --- ”wŒi–Ê
+BitmapData g_bDataSprTable[BMP_DATA_SPR_MAX];
+BitmapData g_bDataBGTable;
 BackGround g_BG;
-
-Player	g_player;
-
-// --- ƒXƒvƒ‰ƒCƒg
+Player g_player;
 Sprite g_sprite[OBJ_SPR_MAX];
-
-// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìˆ—‚ğ‚·‚éê—p‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
 Animation g_anim;
-
 AnimationData g_waitAnim[2][ANIMATION_PATTERN_WAIT + 1];
 AnimationData g_walkAnim[2][ANIMATION_PATTERN_WALK + 1];
 AnimationData g_jumpAnim[2][ANIMATION_PATTERN_JUMP + 1];
 AnimationData g_dmgAnim[2][ANIMATION_PATTERN_DMG + 1];
+CharaBase* g_ptrCharaArray[MAX_CHARA];
+Enemy g_enemy[MAX_ENEMY];
+int g_enemySpawnCnt = 0;
+int g_playerHp = 3;
+int g_invincibleCnt = 0;
+Explosion g_exp[MAX_EXP] = {};
 
-// --- ƒXƒvƒ‰ƒCƒgˆêŠ‡
-CharaBase* g_ptrCharaArray[MAX_PLAYER];
 
-/* -----------------------------------------------------------------------------------------
-|
-|       ƒOƒ[ƒoƒ‹ŠÖ”‚ÌÀ‘••”
-|
-+ --------------------------------------------------------------------------------------- */
+
+
+void SpawnExplosion(int cx, int cy) {
+	for (int i = 0; i < MAX_EXP; i++) {
+		if (!g_exp[i].active) {
+			g_exp[i].active = 1;
+			g_exp[i].x = cx;
+			g_exp[i].y = cy;
+			g_exp[i].frame = 0;
+			g_exp[i].tick = 0;
+			return;
+		}
+	}
+}
+
+void SpawnExplosionOnGround(int enemyCx) {
+
+	int groundY = WINDOW_H - GRANDFIXOFFSET;
+
+	int expCy = groundY - (EXP_H / 2);
+
+	SpawnExplosion(enemyCx, expCy);
+}
+
+
+void SpawnExplosionBetween(int ax, int ay, int bx, int by) {
+	SpawnExplosion((ax + bx) / 2, (ay + by) / 2);
+}

@@ -1,4 +1,4 @@
-
+ï»¿
 /* _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
 
 	FILE	: Common.h
@@ -6,147 +6,150 @@
 
 + ------ Explanation of file --------------------------------------------------------------------------
 
-	‘S‚Ä‚Ìƒtƒ@ƒCƒ‹‚Å‹¤’Ê‚Ìƒwƒbƒ_[ƒtƒ@ƒCƒ‹
+	å…¨ã¦ã®ãƒ•ã‚¡ã‚¤ãƒ«ã§å…±é€šã®ãƒ˜ãƒƒãƒ€ãƒ¼ãƒ•ã‚¡ã‚¤ãƒ«
 
 + _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/ */
-#include <vector>	// ƒxƒNƒ^[Œ^
-#include <list>		// ƒŠƒXƒgŒ^
+#include <vector>	// ãƒ™ã‚¯ã‚¿ãƒ¼å‹
+#include <list>		// ãƒªã‚¹ãƒˆå‹
 #include <iostream>
 
 
 /* -----------------------------------------------------------------------------------------
 |
-|       DEFINEéŒ¾
+|       DEFINEå®£è¨€
 |
 + --------------------------------------------------------------------------------------- */
 
-#define GAME_FPS	60						// --- ‚P•bŠÔ‚Å‚U‚O‰ñ‚Ì‰æ–ÊXV
-#define GAME_FRAME	( 1000 / GAME_FPS )		// --- 1000ƒ~ƒŠ•b‚ğFPS‚ÅœZ‚Å‚PƒtƒŒ[ƒ€‚ÌƒXƒs[ƒh‚ğ‹‚ß‚é
+#define GAME_FPS	60						// --- ï¼‘ç§’é–“ã§ï¼–ï¼å›ã®ç”»é¢æ›´æ–°
+#define GAME_FRAME	( 1000 / GAME_FPS )		// --- 1000ãƒŸãƒªç§’ã‚’FPSã§é™¤ç®—ã§ï¼‘ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚¹ãƒ”ãƒ¼ãƒ‰ã‚’æ±‚ã‚ã‚‹
 
-#define BMP_DATA_SPR_MAX	16		// --- ƒXƒvƒ‰ƒCƒg—p‰æ‘œÅ‘å”
-#define BMP_DATA_BG_MAX		16		// --- ”wŒi—p‰æ‘œÅ‘å”
-#define BMP_DATA_CBG_MAX	16		// --- ƒ`ƒbƒv”wŒi—p‰æ‘œÅ‘å”
+#define BMP_DATA_SPR_MAX	16		// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆç”¨ç”»åƒæœ€å¤§æ•°
+#define BMP_DATA_BG_MAX		16		// --- èƒŒæ™¯ç”¨ç”»åƒæœ€å¤§æ•°
+#define BMP_DATA_CBG_MAX	16		// --- ãƒãƒƒãƒ—èƒŒæ™¯ç”¨ç”»åƒæœ€å¤§æ•°
 
-#define OBJ_SPR_MAX		128			// --- ƒXƒvƒ‰ƒCƒgƒIƒuƒWƒFƒNƒgÅ‘å”
-#define OBJ_BG_MAX		4			// --- ”wŒiƒIƒuƒWƒFƒNƒgÅ‘å”
+#define OBJ_SPR_MAX		128			// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæœ€å¤§æ•°
+#define OBJ_BG_MAX		4			// --- èƒŒæ™¯ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæœ€å¤§æ•°
 
-#define MAP_X	15					// --- ƒ}ƒbƒvi•j ƒ‹[ƒv‚Ì“s‡ãA‚Å‚«‚ê‚Î‚w‚x‚ª“¯‚¶”’l‚Ì‚Ù‚¤‚ª‚¢‚¢
-#define MAP_Y	15					// --- ƒ}ƒbƒvi‚‚³j
+#define MAP_X	15					// --- ãƒãƒƒãƒ—ï¼ˆå¹…ï¼‰ ãƒ«ãƒ¼ãƒ—ã®éƒ½åˆä¸Šã€ã§ãã‚Œã°ï¼¸ï¼¹ãŒåŒã˜æ•°å€¤ã®ã»ã†ãŒã„ã„
+#define MAP_Y	15					// --- ãƒãƒƒãƒ—ï¼ˆé«˜ã•ï¼‰
 
-#define WINDOW_W 800				// ƒEƒCƒ“ƒhƒEƒTƒCƒY@Zo
-#define WINDOW_H 600				// ƒEƒCƒ“ƒhƒEƒTƒCƒY@Zo
+#define WINDOW_W 800				// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã€€ç®—å‡º
+#define WINDOW_H 600				// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã€€ç®—å‡º
 
 #define ELEVATION 64
-//#define WINDOW_W (MAP_X * CHIP_W)	// ƒEƒCƒ“ƒhƒEƒTƒCƒY@Zo
-//#define WINDOW_H (MAP_Y * CHIP_H)	// ƒEƒCƒ“ƒhƒEƒTƒCƒY@Zo
+//#define WINDOW_W (MAP_X * CHIP_W)	// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã€€ç®—å‡º
+//#define WINDOW_H (MAP_Y * CHIP_H)	// ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã€€ç®—å‡º
 
-#define ANIME_INTERVAL_P_WAITING 16		// ‘Ò‚¿ƒAƒjƒ‚ÌƒCƒ“ƒ^[ƒoƒ‹
-#define ANIME_INTERVAL_P_WALKING 16		// ‚P•à‚ÌŠÔ
+#define ANIME_INTERVAL_P_WAITING 16		// å¾…ã¡ã‚¢ãƒ‹ãƒ¡ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«
+#define ANIME_INTERVAL_P_WALKING 16		// ï¼‘æ­©ã®æ™‚é–“
 
-#define CHARA_SIZE_W 60					// ƒLƒƒƒ‰‚ÌƒTƒCƒY(•)
-#define CHARA_SIZE_H 60					// ƒLƒƒƒ‰‚ÌƒTƒCƒY(‚‚³)
+#define CHARA_SIZE_W 60					// ã‚­ãƒ£ãƒ©ã®ã‚µã‚¤ã‚º(å¹…)
+#define CHARA_SIZE_H 60					// ã‚­ãƒ£ãƒ©ã®ã‚µã‚¤ã‚º(é«˜ã•)
 
-#define ANIMATION_PATTERN_EXPLODE 8		// ”š”­ƒRƒ}”
-#define ANIMATION_PATTERN_WAIT 4		// ‘Ò‚¿ƒRƒ}”
-#define ANIMATION_PATTERN_WALK 4		// •à‚«ƒRƒ}”
-#define ANIMATION_PATTERN_JUMP 2		// ƒWƒƒƒ“ƒvƒRƒ}”
-#define ANIMATION_PATTERN_DMG 1			// ƒ_ƒ[ƒWƒRƒ}”
-#define ANIMATION_PATTERN_JUMPEFFCT 1	// ƒWƒƒƒ“ƒvƒGƒtƒFƒNƒgƒRƒ}”
+#define ANIMATION_PATTERN_EXPLODE 8		// çˆ†ç™ºã‚³ãƒæ•°
+#define ANIMATION_PATTERN_WAIT 4		// å¾…ã¡ã‚³ãƒæ•°
+#define ANIMATION_PATTERN_WALK 4		// æ­©ãã‚³ãƒæ•°
+#define ANIMATION_PATTERN_JUMP 2		// ã‚¸ãƒ£ãƒ³ãƒ—ã‚³ãƒæ•°
+#define ANIMATION_PATTERN_DMG 1			// ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚³ãƒæ•°
+#define ANIMATION_PATTERN_JUMPEFFCT 1	// ã‚¸ãƒ£ãƒ³ãƒ—ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚³ãƒæ•°
 
-#define GRANDFIXOFFSET 65				// ’n–Ê’…’nƒIƒtƒZƒbƒg
+#define GRANDFIXOFFSET 65				// åœ°é¢ç€åœ°ã‚ªãƒ•ã‚»ãƒƒãƒˆ
 
 
-#define BMP_ID_PLAYER  1				// BMP ƒXƒvƒ‰ƒCƒg‰æ‘œ”z—ñ ƒvƒŒƒCƒ„[
+#define BMP_ID_PLAYER  1				// BMP ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆç”»åƒé…åˆ— ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 
-#define DIRECTION_RIGHT	1				// ‰EŒü‚«
-#define DIRECTION_LEFT	2				// ¶Œü‚«
+#define DIRECTION_RIGHT	1				// å³å‘ã
+#define DIRECTION_LEFT	2				// å·¦å‘ã
 
-// player.bmp‚ÌˆÊ’uŠ„‚èU‚è
-#define WAIT_RIGHT	1					// ‰E‘Ò‚¿
-#define WAIT_LEFT	2					// ¶‘Ò‚¿
-#define MOVE_RIGHT	3					// ‰EˆÚ“®
-#define MOVE_LEFT	4					// ¶ˆÚ“®
-#define JUMP_RIGHT	5					// ‰EƒWƒƒƒ“ƒv
-#define JUMP_LEFT	6					// ¶ƒWƒƒƒ“ƒv
-#define DMG_RIGHT	5					// ‰EƒWƒƒƒ“ƒv
-#define DMG_LEFT	6					// ¶ƒWƒƒƒ“ƒv
+// player.bmpã®ä½ç½®å‰²ã‚ŠæŒ¯ã‚Š
+#define WAIT_RIGHT	1					// å³å¾…ã¡
+#define WAIT_LEFT	2					// å·¦å¾…ã¡
+#define MOVE_RIGHT	3					// å³ç§»å‹•
+#define MOVE_LEFT	4					// å·¦ç§»å‹•
+#define JUMP_RIGHT	5					// å³ã‚¸ãƒ£ãƒ³ãƒ—
+#define JUMP_LEFT	6					// å·¦ã‚¸ãƒ£ãƒ³ãƒ—
+#define DMG_RIGHT	5					// å³ã‚¸ãƒ£ãƒ³ãƒ—
+#define DMG_LEFT	6					// å·¦ã‚¸ãƒ£ãƒ³ãƒ—
 
-#define MAX_PLAYER 1					// ƒvƒŒƒCƒ„[‚ÌÅ‘å”
+#define MAX_PLAYER 1					// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æœ€å¤§æ•°
 
-// ŒÅ’è’l ƒLƒƒƒ‰ID
-#define PLAYER_ID	0						// ƒvƒŒƒCƒ„[ 0‚©‚çƒXƒ^[ƒg
+// å›ºå®šå€¤ ã‚­ãƒ£ãƒ©ID
+#define PLAYER_ID	0						// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ 0ã‹ã‚‰ã‚¹ã‚¿ãƒ¼ãƒˆ
 
-//#define JUMPEFFECT_L_ID	MAX_BULLET + 1		// ƒWƒƒƒ“ƒvƒGƒtƒFƒNƒg¶
-//#define JUMPEFFECT_R_ID	JUMPEFFECT_L_ID + 1 // ƒWƒƒƒ“ƒvƒGƒtƒFƒNƒg‰E
-//#define DMGEFFECT_ID	JUMPEFFECT_R_ID	+ 1 // ƒ_ƒ[ƒWƒGƒtƒFƒNƒg
+//#define JUMPEFFECT_L_ID	MAX_BULLET + 1		// ã‚¸ãƒ£ãƒ³ãƒ—ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå·¦
+//#define JUMPEFFECT_R_ID	JUMPEFFECT_L_ID + 1 // ã‚¸ãƒ£ãƒ³ãƒ—ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå³
+//#define DMGEFFECT_ID	JUMPEFFECT_R_ID	+ 1 // ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 
-// ƒGƒtƒFƒNƒg”z—ñ‚ÌŒÅ’è’l
+// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆé…åˆ—ã®å›ºå®šå€¤
 #define EFFECT_ARRAY_JUMP_L 0
 #define EFFECT_ARRAY_JUMP_R 1
 
-#define JUMP_POWER	-10					// ƒWƒƒƒ“ƒv‰‘¬
-#define JUMP_GRAVITY 0.5				// ƒWƒƒƒ“ƒvd—Í
+#define JUMP_POWER	-10					// ã‚¸ãƒ£ãƒ³ãƒ—åˆé€Ÿ
+#define JUMP_GRAVITY 0.5				// ã‚¸ãƒ£ãƒ³ãƒ—é‡åŠ›
 
-#define DMGJUMP_POWER -5				// ƒ_ƒ[ƒW‚ÌƒWƒƒƒ“ƒv
-#define BULLET_GRAVITY 0.2				// —‰º•¨d—Í
+#define DMGJUMP_POWER -5				// ãƒ€ãƒ¡ãƒ¼ã‚¸æ™‚ã®ã‚¸ãƒ£ãƒ³ãƒ—
+#define BULLET_GRAVITY 0.2				// è½ä¸‹ç‰©é‡åŠ›
 
-#define DMGFLASH_NUMBER 10			// ƒ_ƒ[ƒW“_–Å‰ñ”
-// --- ƒAƒjƒ[ƒVƒ‡ƒ“ƒ‚[ƒh
+#define DMGFLASH_NUMBER 10			// ãƒ€ãƒ¡ãƒ¼ã‚¸ç‚¹æ»…å›æ•°
+// --- ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ¢ãƒ¼ãƒ‰
 #define ANIM_MODE_STOP 0
 #define ANIM_MODE_NEXT 1
 #define ANIM_MODE_LOOP 2
 
-// --- ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìó‘Ô
+// --- ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®çŠ¶æ…‹
 #define ANIM_STATE_STOP 0
 #define ANIM_STATE_PLAY 1
 
 /* -----------------------------------------------------------------------------------------
 |
-|       \‘¢‘ÌéŒ¾
+|       æ§‹é€ ä½“å®£è¨€
 |
 + --------------------------------------------------------------------------------------- */
-// --- ƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
+// --- ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
 struct AnimationData {
-	int16_t	bmpNo;			// --- ƒrƒbƒgƒ}ƒbƒv”Ô†
-	int16_t	holdTime;		// --- •ÛŠÔ
-	RECT	cutRect;		// --- Ø‚èæ‚è‹éŒ`
-	int16_t	animMode;		// --- ƒAƒjƒ[ƒVƒ‡ƒ“ƒ‚[ƒh
-	POINT	hitBox;			// --- ‚»‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Ìƒqƒbƒgƒ{ƒbƒNƒX
+	int16_t	bmpNo;			// --- ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ç•ªå·
+	int16_t	holdTime;		// --- ä¿æŒæ™‚é–“
+	RECT	cutRect;		// --- åˆ‡ã‚Šå–ã‚ŠçŸ©å½¢
+	int16_t	animMode;		// --- ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ¢ãƒ¼ãƒ‰
+	POINT	hitBox;			// --- ãã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³æ™‚ã®ãƒ’ãƒƒãƒˆãƒœãƒƒã‚¯ã‚¹
 
 };
 
 
-// --- double‚ÌPOINTŒ^
+// --- doubleã®POINTå‹
 struct PDOUBLE {
 	double	x, y;
 };
 
 /* -----------------------------------------------------------------------------------------
 |
-|       ‹¤’Êƒwƒbƒ_[
+|       å…±é€šãƒ˜ãƒƒãƒ€ãƒ¼
 |
 + --------------------------------------------------------------------------------------- */
-#include "KeyManager.h"		// --- ƒL[ƒ}ƒl[ƒWƒƒ[
-#include "SceneLoop.h"		// --- ƒV[ƒ“
-#include "DrawLoop.h"		// --- •`‰æ
-#include "TimeProc.h"		// --- ƒ^ƒCƒ€ƒvƒƒV[ƒWƒƒ
+#include "KeyManager.h"		// --- ã‚­ãƒ¼ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼
+#include "SceneLoop.h"		// --- ã‚·ãƒ¼ãƒ³
+#include "DrawLoop.h"		// --- æç”»
+#include "TimeProc.h"		// --- ã‚¿ã‚¤ãƒ ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£
 
-#include "BackGround.h"		// --- ”wŒi–Ê
-#include "BitmapData.h"		// --- ƒrƒbƒgƒ}ƒbƒvƒf[ƒ^
-#include "ConsoleWindow.h"	// --- ƒRƒ“ƒ\[ƒ‹ƒEƒBƒ“ƒhƒE
+#include "BackGround.h"		// --- èƒŒæ™¯é¢
+#include "BitmapData.h"		// --- ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ãƒ‡ãƒ¼ã‚¿
+#include "ConsoleWindow.h"	// --- ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦
 
-#include "Object.h"			// --- ƒIƒuƒWƒFƒNƒgƒNƒ‰ƒX
-#include "Animation.h"		// --- ƒAƒjƒ[ƒVƒ‡ƒ“
-#include "CharaBase.h"		// --- ƒLƒƒƒ‰ƒx[ƒXƒNƒ‰ƒX
-#include "Player.h"			// --- ƒvƒŒƒCƒ„[
-#include "Sprite.h"			// --- ƒXƒvƒ‰ƒCƒg
+#include "Object.h"			// --- ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+#include "Animation.h"		// --- ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
+#include "CharaBase.h"		// --- ã‚­ãƒ£ãƒ©ãƒ™ãƒ¼ã‚¹ã‚¯ãƒ©ã‚¹
+#include "Player.h"			// --- ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+#include "Sprite.h"			// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆ
+#include "Enemy.h"
+
+
 
 /* -----------------------------------------------------------------------------------------
 |
-|       Œ^éŒ¾
+|       å‹å®£è¨€
 |
 + --------------------------------------------------------------------------------------- */
-// --- ƒV[ƒ“‚Ì–¼‘O
+// --- ã‚·ãƒ¼ãƒ³ã®åå‰
 enum SceneName
 {
 	eSceneBlank = -1,
@@ -158,73 +161,130 @@ enum SceneName
 
 /* -----------------------------------------------------------------------------------------
 |
-|       ƒvƒƒgƒ^ƒCƒvéŒ¾
+|       ãƒ—ãƒ­ãƒˆã‚¿ã‚¤ãƒ—å®£è¨€
 |
 + --------------------------------------------------------------------------------------- */
 
+void SpawnExplosion(int cx, int cy);
+void SpawnExplosionOnGround(int enemyCx);
+void SpawnExplosionBetween(int ax, int ay, int bx, int by);
 /* -----------------------------------------------------------------------------------------
 |
-|       ŠO•”QÆéŒ¾
+|       å¤–éƒ¨å‚ç…§å®£è¨€
 |
 + --------------------------------------------------------------------------------------- */
-// --- ƒRƒ“ƒ\[ƒ‹ƒEƒBƒ“ƒhƒE
+// --- ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦
 extern ConsoleWindow g_cWin;
 
-// --- ƒEƒBƒ“ƒhƒE‚È‚Ç‚Ìƒ^ƒCƒgƒ‹
+// --- ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãªã©ã®ã‚¿ã‚¤ãƒˆãƒ«
 extern TCHAR g_szAppTitle[];
 extern TCHAR g_szWndClass[];
 
-// --- ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹
+// --- ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«
 extern HINSTANCE g_hInstance;
 
-// --- ƒEƒCƒ“ƒhƒEƒnƒ“ƒhƒ‹
+// --- ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
 extern HWND g_hWindow;
 
-// --- ƒoƒbƒNƒoƒbƒtƒ@
+// --- ãƒãƒƒã‚¯ãƒãƒƒãƒ•ã‚¡
 extern HDC g_hBackBuf;
 
-// --- ‹¤—L‚ÌƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+// --- å…±æœ‰ã®ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
 extern HDC g_hWorkBuf;
 
-// --- ‹¤—L‚ÌƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒg
+// --- å…±æœ‰ã®ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
 extern HDC g_hWorkDmgBuf;
 
-// --- ƒL[ƒ}ƒl[ƒWƒƒ[
+// --- ã‚­ãƒ¼ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼
 extern KeyManager g_key;
 
-// --- ƒ^ƒCƒ€ƒvƒƒV[ƒWƒƒ ---
+// --- ã‚¿ã‚¤ãƒ ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£ ---
 extern TimeProc g_tProc;
 
-// --- ƒV[ƒ“”Ô†
+// --- ã‚·ãƒ¼ãƒ³ç•ªå·
 extern int16_t g_sceneNo;
 
 extern int16_t g_bulletRespawncnt;
 
-// --- ƒXƒvƒ‰ƒCƒg
+// --- ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆ
 extern Sprite g_sprite[];
 
-// --- ƒrƒbƒgƒ}ƒbƒvƒf[ƒ^
+// --- ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ãƒ‡ãƒ¼ã‚¿
 extern BitmapData g_bDataSprTable[];
 extern BitmapData g_bDataBGTable;
 
-// --- ”wŒi–Ê
+// --- èƒŒæ™¯é¢
 extern BackGround g_BG;
 
-// --- ƒvƒŒƒCƒ„[
+// --- ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 extern Player g_player;
 
-// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìˆ—‚ğ‚·‚éê—p‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å‡¦ç†ã‚’ã™ã‚‹å°‚ç”¨ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 extern Animation g_anim;
 
 
-extern AnimationData g_waitAnim[][ANIMATION_PATTERN_WAIT + 1];	// --- ƒvƒŒƒCƒ„[‘Ò‚¿ƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
-extern AnimationData g_walkAnim[][ANIMATION_PATTERN_WALK + 1];	// --- ƒvƒŒƒCƒ„[•à‚«ƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
-extern AnimationData g_jumpAnim[][ANIMATION_PATTERN_JUMP + 1];	// --- ƒvƒŒƒCƒ„[ƒWƒƒƒ“ƒvƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
-extern AnimationData g_dmgAnim[][ANIMATION_PATTERN_DMG + 1];	// --- ƒvƒŒƒCƒ„[ƒ_ƒ[ƒWƒAƒjƒ[ƒVƒ‡ƒ“ƒf[ƒ^
+extern AnimationData g_waitAnim[][ANIMATION_PATTERN_WAIT + 1];	// --- ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å¾…ã¡ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
+extern AnimationData g_walkAnim[][ANIMATION_PATTERN_WALK + 1];	// --- ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ­©ãã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
+extern AnimationData g_jumpAnim[][ANIMATION_PATTERN_JUMP + 1];	// --- ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¸ãƒ£ãƒ³ãƒ—ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
+extern AnimationData g_dmgAnim[][ANIMATION_PATTERN_DMG + 1];	// --- ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ‡ãƒ¼ã‚¿
 
 extern AnimationData g_explodeAnim[];
 
-// --- ƒLƒƒƒ‰ƒx[ƒXƒ|ƒCƒ“ƒ^
-extern CharaBase* g_ptrCharaArray[MAX_PLAYER];
+
+
+
+// ENEMY
+
+#define BMP_ID_ENEMY 2
+#define BMP_ID_FIRE 3
+#define BMP_ID_EXP 4
+#define	BMP_ID_DMGFLASH 5
+#define	BMP_ID_EFFECT 6
+#define MAX_ENEMY 8
+
+#define ENEMY_W 32
+#define ENEMY_H 32
+#define FIRE_W  32
+#define FIRE_H  32
+
+
+// --- ã‚­ãƒ£ãƒ©ãƒ™ãƒ¼ã‚¹ãƒã‚¤ãƒ³ã‚¿
+//extern CharaBase* g_ptrCharaArray[MAX_PLAYER];
+#define MAX_CHARA (MAX_PLAYER + MAX_ENEMY)  // Tá»•ng sá»‘ character
+extern CharaBase* g_ptrCharaArray[MAX_CHARA];
+
+//struct EnemyFalling {
+//	int x, y;
+//	int vy;
+//	int active;
+//	float deg;
+//
+//};
+//extern EnemyFalling g_enemy[MAX_ENEMY];
+//extern int g_enemySpawnCnt;
+extern Enemy g_enemy[MAX_ENEMY];
+extern int g_enemySpawnCnt;
+
+//dame / flash
+
+extern int g_playerHp;
+extern int g_invincibleCnt;
+
+//no
+
+#define BMP_ID_EXP 4
+#define EXP_W 150
+#define EXP_H 75
+#define MAX_EXP 16
+#define EXP_FRAME_MAX 16
+
+struct Explosion {
+	int x, y;
+	int frame;      // 0..15
+	int active;
+	int tick;
+	int wait;
+};
+extern Explosion g_exp[MAX_EXP];
 
 

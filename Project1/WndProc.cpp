@@ -1,7 +1,8 @@
 /*
+	WndProc.cpp
 	ウィンドウプロシージャ
 */
-
+#include <time.h>
 #include <windows.h>
 #include <stdio.h>	// --- コンソール用
 #include <stdlib.h>
@@ -13,7 +14,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	HDC					hDC;			// --- ディスプレイデバイスコンテキスト
 	PAINTSTRUCT			ps;			// --- 描画構造体
-
+#include <time.h>
 	static HBITMAP		s_hBackBufBmp;	// --- 裏画面生成用ビットマップ
 	static BYTE			prev;			// --- 前フレームの状態
 	static BYTE			current;		// --- 現フレームの状態
@@ -32,6 +33,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		|		WM_CREATE
 		+ ----------------------- */
 	case WM_CREATE:
+
+		srand((unsigned)time(NULL));
 		printf("WM_CREATEイベントが発行されました\n");
 
 		// --- ウィンドウハンドルのコピー
@@ -49,10 +52,20 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		ReleaseDC(hWnd, hDC);	// --- デバイスコンテキストの解放
 
 		// 背景画像の読み込み
-		g_bDataBGTable.loadData("image/background.bmp", WINDOW_W, WINDOW_H);
+		g_bDataBGTable.loadData(TEXT("image/background.bmp"), WINDOW_W, WINDOW_H);
 
 		// --- スプライト用画像を読み込む
-		g_bDataSprTable[BMP_ID_PLAYER].loadData("image/Player.bmp", 241, 360);
+		g_bDataSprTable[BMP_ID_PLAYER].loadData(TEXT("image/Player.bmp"), 241, 360);
+
+		//Enemy
+		
+		g_bDataSprTable[BMP_ID_ENEMY].loadData(TEXT("image/Enemy.bmp"), 32, 128);
+		g_bDataSprTable[BMP_ID_FIRE].loadData(TEXT("image/Fire.bmp"), 32, 96);
+		g_bDataSprTable[BMP_ID_EXP].loadData(TEXT("image/exp01_all.bmp"), 1200, 75);
+		g_bDataSprTable[BMP_ID_DMGFLASH].loadData(TEXT("image/dmgFlash.bmp"), 800, 600);
+		g_bDataSprTable[BMP_ID_EFFECT].loadData(TEXT("image/effect.bmp"), 70, 72);
+
+
 
 		// 初期動作
 
@@ -62,6 +75,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		// プレイヤーを管理ポインタに格納
 		g_ptrCharaArray[ptrCharaCnt] = &g_player;
 		ptrCharaCnt++;
+		// 敵を管理ポインタに格納
+		for (int i = 0; i < MAX_ENEMY; i++) {
+			g_ptrCharaArray[ptrCharaCnt] = &g_enemy[i];
+			ptrCharaCnt++;
+		}
 
 		// --- フレーム単位でタイマーイベントを発生させる
 		SetTimer(g_hWindow, 1, GAME_FRAME, NULL);
